@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>AI Hotel Reputation Dashboard</title>
+    <link rel="stylesheet" href="/static/styles.css" />
+  </head>
+  <body>
+    <header class="top-bar">
+      <h1>AI Hotel Reputation Dashboard</h1>
+      <p class="subtitle">
+        Aggregated reviews from multiple platforms with simple AI insights.
+      </p>
+    </header>
+
+    <main class="container">
+      <section class="kpi-grid">
+        <div class="card">
+          <h2>Total Reviews</h2>
+          <p id="kpi-total" class="kpi-value">-</p>
+        </div>
+        <div class="card">
+          <h2>Average Rating</h2>
+          <p id="kpi-average" class="kpi-value">-</p>
+        </div>
+        <div class="card">
+          <h2>By Sentiment</h2>
+          <ul id="kpi-sentiment" class="pill-list"></ul>
+        </div>
+        <div class="card">
+          <h2>By Platform</h2>
+          <ul id="kpi-platform" class="pill-list"></ul>
+        </div>
+      </section>
+
+      <section class="flex-row">
+        <div class="card flex-2">
+          <h2>AI Insights</h2>
+          <p id="ai-insights">
+            Loading insights...
+          </p>
+        </div>
+
+        <div class="card flex-1">
+          <h2>Filters</h2>
+          <div class="filters">
+            <label>
+              Platform
+              <select id="filter-platform">
+                <option value="">All</option>
+                <option value="Google">Google</option>
+                <option value="Booking.com">Booking.com</option>
+                <option value="Tripadvisor">Tripadvisor</option>
+              </select>
+            </label>
+
+            <label>
+              Sentiment
+              <select id="filter-sentiment">
+                <option value="">All</option>
+                <option value="positive">Positive</option>
+                <option value="neutral">Neutral</option>
+                <option value="negative">Negative</option>
+              </select>
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <section class="card">
+        <h2>Reviews</h2>
+        <table class="reviews-table">
+          <thead>
+            <tr>
+              <th>Platform</th>
+              <th>Rating</th>
+              <th>Sentiment</th>
+              <th>Date</th>
+              <th>Text</th>
+            </tr>
+          </thead>
+          <tbody id="reviews-body"></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="/static/app.js"></script>
+  </body>
+  </html>
+
